@@ -11,13 +11,13 @@ env:
 
 permissions:
   contents: write
+  id-token: write # OIDC token for npm Trusted Publishing (and provenance attestations)
 
 jobs:
   publish:
     name: Publish and release
     runs-on: ubuntu-latest
     env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Clone repository
@@ -57,9 +57,6 @@ jobs:
             exit 1
           fi
 
-      - name: Configure npm authentication
-        run: echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
-
       - name: Publish to npm
         run: |
           PKG_NAME=$(node -p "require('./package.json').name")
@@ -68,7 +65,9 @@ jobs:
             echo "${PKG_NAME}@${PKG_VERSION} already published, skipping npm publish"
           else
             # npm, not pnpm: `pnpm publish` returned a spurious 404 for a not yet existing
-            # scoped package, while `npm publish` published it fine with the same token.
+            # scoped package, while `npm publish` published it fine.
+            # Authentication and provenance go through the OIDC Trusted Publisher —
+            # no NPM_TOKEN secret. Requires npm CLI >= 11.5.1 (bundled with Node 24).
             npm publish --access public
           fi
 

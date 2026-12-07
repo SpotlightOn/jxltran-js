@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.1] - 2026-12-07
 
 ### Changed
 
@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   MIT.
 - The npm tarball now includes `LICENSE.jxltran`, so the upstream licence travels with the package
   the README links to.
+- Published packages now carry npm provenance attestations: the release workflow publishes via OIDC
+  trusted publishing instead of a long-lived npm token.
 
 ## [0.1.0] - 2026-10-18
 
