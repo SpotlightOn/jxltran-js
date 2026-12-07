@@ -1,6 +1,6 @@
 {
   "name": "@chimok/jxltran-js",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lossless JPEG XL transformations (container remux, orientation, crop, metadata edits) as a WebAssembly module, built from libjxl's jxltran.",
   "author": "SpotlightOn (https://github.com/SpotlightOn)",
   "license": "BSD-3-Clause AND MIT",
