@@ -5,6 +5,7 @@
 [![CI](https://github.com/SpotlightOn/jxltran-js/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SpotlightOn/jxltran-js/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/SpotlightOn/jxltran-js/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/SpotlightOn/jxltran-js/actions/workflows/codeql.yml)
 [![Socket Badge](https://socket.dev/api/badge/npm/package/@chimok/jxltran-js)](https://socket.dev/npm/package/@chimok/jxltran-js)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/SpotlightOn/jxltran-js)
 [![license](https://img.shields.io/npm/l/@chimok/jxltran-js)](./LICENSE)
 [![node](https://img.shields.io/node/v/@chimok/jxltran-js)](./package.json)
 [![WebAssembly](https://img.shields.io/badge/runtime-WebAssembly-654ff0)](https://webassembly.org/)

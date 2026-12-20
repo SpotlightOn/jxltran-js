@@ -4,7 +4,6 @@ on:
   push:
     tags:
       - "v*"
-  workflow_dispatch:
 
 env:
   FORCE_COLOR: 2
@@ -12,6 +11,10 @@ env:
 permissions:
   contents: write
   id-token: write # OIDC token for npm Trusted Publishing (and provenance attestations)
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -92,15 +95,3 @@ jobs:
           else
             gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file "$NOTES_FILE"
           fi
-
-      # The npm tarball plus the individual runtime files, so a release offers a plain download
-      # without requiring npm at all.
-      - name: Attach download assets
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          pnpm pack --pack-destination .
-          TARBALL="$(ls -1 *.tgz | head -n 1)"
-          gh release upload "$GITHUB_REF_NAME" "$TARBALL" \
-            dist/jxltran.mjs dist/jxltran.wasm \
-            dist/index.js dist/index.d.ts dist/cli.js \
-            --clobber
